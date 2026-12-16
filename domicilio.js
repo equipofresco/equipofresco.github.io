@@ -26,7 +26,7 @@ const pesos = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 
 // El buscador no entiende departamentos ni casas interiores, y para la distancia no hacen falta.
 const limpiar = t => t
-  .replace(/[,\s]*\b(depto|dpto|departamento|casa|block|torre|piso|oficina)\b\.?\s*(?:n[°º]\s*)?(?:\d+\w*|[a-z]\d*\b)/gi,
+  .replace(/[,\s]*\b(depto|dpto|departamento|casa|block|torre|piso|oficina)\b\.?\s*(?:n[°º]\s*)?(?:\d+[\w-]*|[a-z]-?\d*\b)/gi,
     (trozo, _, desde, todo) => /\d/.test(todo.slice(0, desde)) ? '' : trozo) // «La Torre 55» es una calle
   .replace(/\bn[°º]\s*|#/gi, ' ').replace(/\s+/g, ' ').trim();
 
