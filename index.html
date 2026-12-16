@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipo Fresco: mantención de PC y consolas</title>
+<meta name="description" content="Limpieza interna y cambio de pasta térmica para notebooks, PC y consolas. Menos calor, menos ruido y mejor rendimiento. Desde $20.000.">
+<meta name="theme-color" content="#c9ecf7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Equipo Fresco">
+<meta property="og:url" content="https://equipofresco.github.io/">
+<meta property="og:image" content="https://equipofresco.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Notebook abierto: una mitad llena de polvo y caliente, la otra limpia y fresca">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://equipofresco.github.io/">
+<meta property="og:title" content="¿Tu equipo no anda como avión, pero suena como uno?">
+<meta property="og:description" content="Limpieza interna y cambio de pasta térmica para notebooks, PC y consolas.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--hielo:#c9ecf7;--noche:#07283b;--celeste:#8fe0fb;--calor:#f0522a;--verde:#157a3d}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Rubik,system-ui,sans-serif;color:var(--noche);background:var(--hielo);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--calor);outline-offset:3px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3{line-height:1.02;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,6.6vw,76px);max-width:14em}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.barra{display:flex;align-items:center;gap:12px;padding-block:18px}
+.barra img{width:46px;height:46px}
+.barra b{font-size:24px;font-weight:900;letter-spacing:-.02em;margin-right:auto}
+.barra a{font-weight:500;padding:11px 0}
+.portada{padding-block:clamp(14px,3vw,36px) clamp(26px,3.4vw,42px)}
+.portada p{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:33em;margin-top:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:24px}
+.wsp{display:inline-flex;align-items:center;min-height:54px;padding:12px 26px;border-radius:16px;background:var(--verde);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.wsp:hover{background:#0f6331}
+.wsp:not([href]){background:#4b6473}
+.antes{position:relative;height:clamp(250px,43vw,560px);overflow:hidden;--x:50%}
+.antes svg{position:absolute;inset:0;width:100%;height:100%}
+.malo{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.linea{position:absolute;inset-block:0;left:var(--x);width:6px;margin-left:-3px;background:#fff;pointer-events:none}
+.linea::after{content:"◂ ▸";position:absolute;top:50%;left:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--noche);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 0 #07283b55}
+.antes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.antes:has(:focus-visible) .linea::after{outline:4px solid var(--calor)}
+.et{position:absolute;bottom:16px;padding:6px 14px;border-radius:10px;font-weight:700;pointer-events:none;background:#fff}
+.et.a{left:16px}.et.d{right:16px}
+.noche{background:var(--noche);color:#fff}
+section>.w{padding-block:clamp(44px,6vw,84px)}
+.bien{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}
+.bien h3{color:var(--celeste);margin-bottom:6px}
+.blanco{background:#fff}
+.precios{list-style:none;padding:0;margin-top:30px;border-top:4px solid var(--noche)}
+.precios li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding-block:20px;border-bottom:2px solid #c9dbe4}
+.precios strong{font-size:clamp(34px,5vw,56px);line-height:1;font-weight:900;letter-spacing:-.03em}
+.precios p{color:#3d5868}
+.nota{margin-top:20px;color:#3d5868}
+.pasos{list-style:none;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}
+.pasos li{counter-increment:p}
+.pasos li::before{content:counter(p);display:block;font-size:64px;line-height:1;font-weight:900;color:#1b7fab;margin-bottom:10px}
+.pasos h3{margin-bottom:6px}
+.entrega{display:grid;grid-template-columns:1fr 1fr}
+.entrega>div{padding:clamp(34px,5vw,64px) max(20px,4vw)}
+.entrega>div:first-child{background:#49b9e3;padding-left:max(20px,4vw,calc(50vw - 560px + 4vw))}
+.entrega>div:last-child{background:var(--noche);color:#fff}
+.entrega strong{display:block;font-size:clamp(38px,5.4vw,64px);line-height:1;font-weight:900;letter-spacing:-.03em;margin:12px 0}
+.entrega p{max-width:27em}
+details{border-bottom:2px solid #c9dbe4}
+details:first-of-type{border-top:4px solid var(--noche);margin-top:30px}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:17px 34px 17px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;line-height:1.2;font-weight:500}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;max-width:42em}
+.cierre h2{font-size:clamp(32px,5vw,56px)}
+.cierre p{margin-top:14px;font-size:19px}
+footer{background:var(--noche);color:#c9dbe4;font-size:15px}
+footer .w{padding-block:22px}
+@media(prefers-reduced-motion:no-preference){.bueno .giro{animation:g 7s linear infinite}@keyframes g{to{rotate:360deg}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.bien,.pasos{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pasos{grid-template-columns:1fr}.pasos li{display:grid;grid-template-columns:54px 1fr}.pasos li::before{grid-row:1/3;font-size:50px}.bien{gap:24px 18px}.entrega{grid-template-columns:1fr}.entrega>div:first-child{padding-left:20px}}
+</style>
+</head>
+<body>
+<header class="w barra"><img src="logo.svg" alt=""><b>Equipo Fresco</b><a href="#precios">Precios</a></header>
+<main>
+<div class="w portada">
+  <h1>¿Tu equipo no anda como avión, pero suena como uno?</h1>
+  <p>Probablemente está lleno de polvo y con la pasta térmica seca. Lo limpio por dentro, le cambio la pasta y vuelve a respirar.</p>
+  <div class="acciones"><a class="wsp" data-msg="Hola, quiero hacerle mantención a mi equipo.">Escríbeme por WhatsApp</a><a href="#precios">Ver precios</a></div>
+</div>
+<div class="antes" id="antes">
+  <div class="bueno" id="bueno"></div><div class="malo" id="malo"></div>
+  <span class="et a">Antes</span><span class="et d">Después</span>
+  <input type="range" id="corte" min="0" max="100" value="50" aria-label="Desliza para comparar el notebook sucio con el limpio">
+  <div class="linea"></div>
+</div>
+<section class="noche"><div class="w">
+  <h2>Limpieza interna + cambio de pasta térmica</h2>
+  <div class="bien">
+    <div><h3>Menos calor</h3><p>Sin polvo en las aletas, el aire vuelve a pasar.</p></div>
+    <div><h3>Menos ruido</h3><p>Los ventiladores ya no tienen que ir a toda velocidad.</p></div>
+    <div><h3>Mejor rendimiento</h3><p>Un equipo muy caliente se frena solo para protegerse.</p></div>
+    <div><h3>Más vida útil</h3><p>Trabajar más fresco ayuda a que tu equipo dure más.</p></div>
+  </div>
+</div></section>
+<section class="blanco" id="precios"><div class="w">
+  <h2>Precios</h2>
+  <ul class="precios">
+    <li><div><h3>Notebook o PC</h3><p>Limpieza interna y cambio de pasta térmica</p></div><strong>$25.000</strong></li>
+    <li><div><h3>Equipo gamer, PS4 y Xbox</h3><p>Limpieza interna y cambio de pasta térmica</p></div><strong>$35.000</strong></li>
+    <li><div><h3>PS5</h3><p>Sólo limpieza</p></div><strong>$20.000</strong></li>
+  </ul>
+  <p class="nota">En notebooks y PC te muestro la temperatura antes y después. El resultado varía según el equipo.</p>
+</div></section>
+<section><div class="w">
+  <h2>Cómo funciona</h2>
+  <ol class="pasos">
+    <li><h3>Me escribes</h3><p>Cuéntame qué equipo tienes y qué le pasa.</p></li>
+    <li><h3>Coordinamos</h3><p>Lo traes o lo paso a buscar.</p></li>
+    <li><h3>Lo dejo fresco</h3><p>Lo abro, lo limpio, le cambio la pasta y lo pruebo.</p></li>
+    <li><h3>Lo recibes</h3><p>Lo pruebas conmigo y queda listo para usar.</p></li>
+  </ol>
+</div></section>
+<section class="entrega">
+  <div><h3>Lo traes y lo retiras</h3><strong>Gratis</strong><p>En mi domicilio. Te paso la dirección por WhatsApp cuando coordinemos.</p></div>
+  <div><h3>Retiro y entrega a domicilio</h3><strong>Desde $4.000</strong><p>Depende de la distancia. Te confirmo el valor antes de ir.</p></div>
+</section>
+<section class="blanco"><div class="w">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cómo sé si mi equipo lo necesita?</summary><p>Si suena fuerte, quema al tocarlo, se pone lento al rato de usarlo o se apaga solo, vale la pena revisarlo. También si nunca se ha limpiado por dentro.</p></details>
+  <details><summary>¿Se borran mis archivos?</summary><p>No. La mantención no toca tus archivos. Igual te recomiendo respaldar lo importante antes de entregar cualquier equipo.</p></details>
+  <details><summary>¿Por qué la PS5 es sólo limpieza?</summary><p>Porque usa metal líquido en vez de pasta térmica. Es delicado y conviene no tocarlo si está funcionando bien, así que limpio el polvo sin desarmar esa parte.</p></details>
+  <details><summary>¿Y si todavía tiene garantía?</summary><p>Abrirlo podría afectarla. Revisa las condiciones de tu marca o tienda antes de traerlo.</p></details>
+</div></section>
+<section class="cierre"><div class="w">
+  <h2>Dale un respiro a tu equipo</h2><p>Mándame el modelo y te digo cuánto sale.</p>
+  <div class="acciones"><a class="wsp" data-msg="Hola, quiero saber cuánto sale la mantención. Mi equipo es: ">Escríbeme por WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="w">Equipo Fresco · Mantención de PC y consolas</div></footer>
+<script src="arte.js"></script>
+<script>
+{
+  const WHATSAPP = ''; // PENDIENTE: número del negocio, sólo dígitos y con 56 adelante. Vacío, los botones avisan que viene pronto.
+  for (const a of document.querySelectorAll('.wsp')) {
+    if (WHATSAPP) { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`; a.target = '_blank'; a.rel = 'noopener'; }
+    else a.textContent = 'WhatsApp muy pronto';
+  }
+  document.getElementById('malo').innerHTML = arte(true);
+  document.getElementById('bueno').innerHTML = arte(false);
+  const corte = document.getElementById('corte');
+  corte.addEventListener('input', () => document.getElementById('antes').style.setProperty('--x', corte.value + '%'));
+}
+</script>
+</body>
+</html>
