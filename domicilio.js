@@ -3,7 +3,6 @@ const TARIFA = {
   base: 4000,       // valor mínimo, hasta kmBase
   kmBase: 3,
   porKm: 1000,      // por cada km después de kmBase
-  kmMax: 12,        // más lejos se conversa
   factorCalle: 1.35 // de línea recta a distancia por calle, medido con rutas reales
 };
 const ORIGEN = { lat: -33.5110, lon: -70.7343 }; // punto de referencia del sector, en una esquina
@@ -16,11 +15,7 @@ function kmPorCalle(lat, lon) {
   return Math.round(12742 * Math.asin(Math.sqrt(h)) * TARIFA.factorCalle);
 }
 
-// null: queda fuera del radio y se conversa
-function valorDomicilio(km) {
-  if (km > TARIFA.kmMax) return null;
-  return TARIFA.base + Math.max(0, km - TARIFA.kmBase) * TARIFA.porKm;
-}
+const valorDomicilio = km => TARIFA.base + Math.max(0, km - TARIFA.kmBase) * TARIFA.porKm;
 
 const pesos = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 
@@ -55,17 +50,12 @@ function iniciarSimulador(enlazarWhatsapp) {
   let turno = 0; // una respuesta vieja no pisa a la nueva
 
   function mostrar(lugar, km) {
-    const valor = valorDomicilio(km);
+    const valor = pesos(valorDomicilio(km));
     const lejos = km < 1 ? 'A menos de 1 km' : `A unos ${km} km`;
-    const partes = [nodo('p', lugar || 'Tu ubicación', 'lugar')];
-    if (valor === null) {
-      partes.push(nodo('strong', 'Conversémoslo'), nodo('p', `${lejos}. Queda lejos, así que lo vemos por WhatsApp antes de coordinar.`));
-    } else {
-      partes.push(nodo('strong', pesos(valor)), nodo('p', `${lejos}. Incluye pasarlo a buscar y llevártelo de vuelta.`));
-    }
+    const partes = [nodo('p', lugar || 'Tu ubicación', 'lugar'), nodo('strong', valor),
+      nodo('p', `${lejos}. Incluye pasarlo a buscar y llevártelo de vuelta.`)];
     const a = nodo('a', 'Coordinar por WhatsApp', 'wsp');
-    a.dataset.msg = `Hola, quiero retiro y entrega a domicilio${lugar ? ' en ' + lugar : ''}. `
-      + (valor === null ? `El simulador dice que estoy a unos ${km} km.` : `El simulador me dio ${pesos(valor)} aproximado.`);
+    a.dataset.msg = `Hola, quiero retiro y entrega a domicilio${lugar ? ' en ' + lugar : ''}. El simulador me dio ${valor} aproximado.`;
     if (enlazarWhatsapp(a)) partes.push(a);
     salida.replaceChildren(...partes);
   }
